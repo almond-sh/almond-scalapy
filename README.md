@@ -90,7 +90,7 @@ Scala printing when none are present):
 
 ## Python cells in Almond
 
-> `%%python` cells require an Almond version after `0.15.0`. They work whether `--toree-magics` is
+> `%%python` cells require Almond `0.16.0` or later. They work whether `--toree-magics` is
 > enabled or not.
 
 Enable `%%python` cells by calling `initPython()`:
@@ -278,8 +278,8 @@ Point(1, 2)               // py.Dynamic
 ## Python commands in Ammonite
 
 `%%python` commands also work in the [Ammonite](https://github.com/almond-sh/Ammonite) REPL of
-Almond (from the version that supports execute hooks) via `ammonite-scalapy` (available in versions
-after `0.15.0`):
+Almond (`3.2.0` or later, the first version with execute hooks) via `ammonite-scalapy` (available in
+versions after `0.15.0`):
 
 ```scala
 @ //> using dep sh.almond::ammonite-scalapy:<version> me.shadaj::scalapy-core:0.5.2

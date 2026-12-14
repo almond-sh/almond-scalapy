@@ -64,9 +64,6 @@ object `package` extends Module {
       if (JvmWorkerUtil.isScala3(crossValue)) "scala-3"
       else "scala-" + crossValue.split('.').take(2).mkString(".")
 
-    def repositories = Task {
-      super.repositories() ++ Seq(build.Deps.sonatypeSnapshots)
-    }
     def mvnDeps = Seq(
       mvn"sh.almond::scala-kernel:$almondVersion",
       if (JvmWorkerUtil.isScala3(crossValue)) mvn"org.scala-lang::scala3-compiler:$crossValue"

@@ -37,24 +37,18 @@ object ScalaVersions {
 
 object Deps {
   def scalapy = mvn"me.shadaj::scalapy-core:0.5.2"
-  // The almond and Ammonite APIs below are snapshots, referred to by the timestamped versions they
-  // were published with, so that our builds don't change when new snapshots get published.
 
   /** The almond version we compile against, and whose kernels run the example notebooks
     *
-    * The `%%python` cells of almond-scalapy use APIs that are only in the almond versions after
-    * 0.15.0.
+    * The `%%python` cells of almond-scalapy use APIs that almond only has since 0.16.0.
     */
-  def almondVersion = "0.15.1-20261208.211426-164"
+  def almondVersion = "0.16.0"
   // The API of the almond kernels, that they put on the class path of user code. It has the
-  // jvm-repr classes, that almond vendors since the versions after 0.15.0.
+  // jvm-repr classes, that almond vendors since 0.16.0.
   def almondApi = mvn"sh.almond::api:$almondVersion"
   // The API of the Ammonite REPL of Almond, that it puts on the class path of user code. We need a
-  // version with execute hooks, that only snapshots have for now.
-  def ammoniteReplApi = mvn"sh.almond.ammonite::ammonite-repl-api:3.1.1-20261208.230649-48"
-
-  /** Where the snapshots of almond and of the Ammonite of Almond are published */
-  def sonatypeSnapshots = "https://central.sonatype.com/repository/maven-snapshots"
+  // version with execute hooks, that Ammonite has since 3.2.0 (the one almond 0.16.0 uses).
+  def ammoniteReplApi = mvn"sh.almond.ammonite::ammonite-repl-api:3.2.0"
 }
 
 object Publishing {
@@ -129,10 +123,6 @@ object Publishing {
 
 /** What our published modules have in common */
 trait ScalaPyModule extends CrossSbtModule with PublishModule with Mima {
-
-  def repositories = Task {
-    super.repositories() ++ Seq(Deps.sonatypeSnapshots)
-  }
 
   def jvmVersion = Task {
     ScalaVersions.jvmVersionFor(scalaVersion()).getOrElse(super.jvmVersion())
